@@ -75,9 +75,19 @@
 			</p>
 		</div>
 		<figure class="hero-shot reveal">
-			<div class="frame">
-				<img class="fil" src="assets/img/fil-xray-1440.webp" srcset="assets/img/fil-xray-1440.webp 1440w, assets/img/fil-xray-2880.webp 2880w" sizes="(min-width: 1200px) 1112px, 100vw" width="1440" height="870" alt="Kodigo IDE sa Filipino: ang X-Ray graph ng mga file ng proyekto, may Insights sa kanan, at ang Inspektor at Epekto ng Pagbabago sa kaliwa">
-				<img class="en" src="assets/img/en-xray-1440.webp" srcset="assets/img/en-xray-1440.webp 1440w, assets/img/en-xray-2880.webp 2880w" sizes="(min-width: 1200px) 1112px, 100vw" width="1440" height="870" alt="Kodigo IDE in English: the X-Ray graph of a project's files with the Insights panel on the right and the Inspector and Change Impact panels on the left">
+			<div class="frame video-frame">
+				<video class="fil hero-video" data-lang="fil" muted loop playsinline preload="none" poster="assets/video/hero-poster-fil.webp" width="1160" height="700" aria-label="Maikling walkthrough ng Kodigo IDE na walang tunog: pagpili ng mga file at pagbabago ng Epekto ng Pagbabago, pagbubukas ng X-Ray graph, at ang menu ng Kodigo." tabindex="-1">
+					<source src="assets/video/hero-fil.webm" type="video/webm; codecs=vp9">
+					<source src="assets/video/hero-fil.mp4" type="video/mp4">
+				</video>
+				<video class="en hero-video" data-lang="en" muted loop playsinline preload="none" poster="assets/video/hero-poster-en.webp" width="1160" height="700" aria-label="A short silent walkthrough of Kodigo IDE: selecting files and watching Change Impact update, opening the X-Ray graph, and the Kodigo menu." tabindex="-1">
+					<source src="assets/video/hero-en.webm" type="video/webm; codecs=vp9">
+					<source src="assets/video/hero-en.mp4" type="video/mp4">
+				</video>
+				<button class="video-toggle" type="button" aria-pressed="false" aria-label="Pause animation">
+					<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+					<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+				</button>
 			</div>
 		</figure>
 	</div>

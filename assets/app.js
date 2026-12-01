@@ -60,6 +60,36 @@
 		}
 	}
 
+	// ---- Hero walkthrough: a muted, looping video. Plays only while visible, in the active language; ----
+	// ---- still (poster only) for reduced motion or Data Saver; the visitor can pause it. ----
+	var vids = $$('.hero-video');
+	var toggle = $('.video-toggle');
+	if (vids.length) {
+		var saveData = !!(navigator.connection && navigator.connection.saveData);
+		var userPaused = reduceMotion || saveData;
+		var inView = false;
+		var activeVideo = function () { return vids.filter(function (v) { return v.getAttribute('data-lang') === root.getAttribute('lang'); })[0]; };
+		var labelToggle = function () {
+			if (!toggle) { return; }
+			var en = root.getAttribute('lang') === 'en';
+			toggle.setAttribute('aria-pressed', String(userPaused));
+			toggle.setAttribute('aria-label', userPaused ? (en ? 'Play animation' : 'I-play ang animation') : (en ? 'Pause animation' : 'I-pause ang animation'));
+		};
+		var syncVideo = function () {
+			var cur = activeVideo();
+			vids.forEach(function (v) { if (v !== cur) { v.pause(); } });
+			if (!cur) { return; }
+			if (inView && !userPaused && !document.hidden) { var p = cur.play(); if (p && p.catch) { p.catch(function () { /* autoplay blocked: the poster stays */ }); } } else { cur.pause(); }
+		};
+		if ('IntersectionObserver' in window) {
+			new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; syncVideo(); }, { threshold: 0.25 }).observe($('.video-frame'));
+		} else { inView = true; }
+		document.addEventListener('visibilitychange', syncVideo);
+		root.addEventListener('kodigo-lang', function () { labelToggle(); syncVideo(); });
+		if (toggle) { toggle.addEventListener('click', function () { userPaused = !userPaused; labelToggle(); syncVideo(); }); }
+		labelToggle(); syncVideo();
+	}
+
 	// ---- Docs: highlight the section being read in the sidebar ----
 	var side = $('.side');
 	if (side && 'IntersectionObserver' in window) {
