@@ -1,0 +1,74 @@
+'use strict';
+// Renders the release notes from GitHub Releases. Notes are markdown; they are turned into DOM nodes with
+// textContent only (no innerHTML), and only https links are made clickable.
+(function () {
+	var REPO = 'artace23/kodigo-ide-releases';
+	var list = document.getElementById('releases');
+	if (!list) { return; }
+
+	function inline(parent, text) {
+		var re = /(`[^`]+`)|(\*\*[^*]+\*\*)|(\[[^\]]+\]\(https:\/\/[^)\s]+\))/g, last = 0, m;
+		while ((m = re.exec(text))) {
+			if (m.index > last) { parent.appendChild(document.createTextNode(text.slice(last, m.index))); }
+			var t = m[0], el;
+			if (t[0] === '`') { el = document.createElement('code'); el.textContent = t.slice(1, -1); }
+			else if (t[0] === '*') { el = document.createElement('b'); el.textContent = t.slice(2, -2); }
+			else {
+				var mm = /^\[([^\]]+)\]\((https:\/\/[^)\s]+)\)$/.exec(t);
+				el = document.createElement('a'); el.textContent = mm[1]; el.href = mm[2]; el.rel = 'noopener';
+			}
+			parent.appendChild(el);
+			last = m.index + t.length;
+		}
+		if (last < text.length) { parent.appendChild(document.createTextNode(text.slice(last))); }
+	}
+
+	function markdown(md, title) {
+		var box = document.createElement('div'); box.className = 'body';
+		var lines = String(md || '').replace(/\r/g, '').split('\n'), i = 0, ul = null;
+		while (i < lines.length) {
+			var ln = lines[i];
+			if (/^```/.test(ln)) {
+				var code = []; i++;
+				while (i < lines.length && !/^```/.test(lines[i])) { code.push(lines[i]); i++; }
+				var pre = document.createElement('pre'), c = document.createElement('code'); c.textContent = code.join('\n'); pre.appendChild(c); box.appendChild(pre); ul = null; i++; continue;
+			}
+			var h = /^(#{2,4})\s+(.*)$/.exec(ln);
+			if (h && h[2].trim() === title) { i++; continue; }
+			if (h) { var he = document.createElement(h[1].length === 2 ? 'h3' : 'h4'); inline(he, h[2]); box.appendChild(he); ul = null; i++; continue; }
+			var li = /^\s*[-*]\s+(.*)$/.exec(ln);
+			if (li) { if (!ul) { ul = document.createElement('ul'); box.appendChild(ul); } var l = document.createElement('li'); inline(l, li[1]); ul.appendChild(l); i++; continue; }
+			ul = null;
+			if (ln.trim()) { var p = document.createElement('p'); inline(p, ln.trim()); box.appendChild(p); }
+			i++;
+		}
+		return box;
+	}
+
+	function render(releases) {
+		list.textContent = '';
+		var first = true;
+		releases.forEach(function (r) {
+			if (r.draft) { return; }
+			var art = document.createElement('article'); art.className = 'release';
+			var head = document.createElement('header');
+			var h2 = document.createElement('h2'); h2.textContent = r.name || r.tag_name; head.appendChild(h2);
+			if (first && !r.prerelease) { var b = document.createElement('span'); b.className = 'badge'; b.textContent = 'Latest'; head.appendChild(b); first = false; }
+			if (r.prerelease) { var pb = document.createElement('span'); pb.className = 'badge'; pb.textContent = 'Pre-release'; head.appendChild(pb); }
+			if (r.published_at) { var t = document.createElement('time'); t.setAttribute('datetime', r.published_at); t.textContent = new Date(r.published_at).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'fil-PH', { year: 'numeric', month: 'long', day: 'numeric' }); head.appendChild(t); }
+			art.appendChild(head);
+			art.appendChild(markdown(r.body, r.name || r.tag_name));
+			if (typeof r.html_url === 'string' && r.html_url.indexOf('https://github.com/' + REPO + '/') === 0) {
+				var a = document.createElement('a'); a.href = r.html_url; a.rel = 'noopener'; a.textContent = 'GitHub'; art.appendChild(a);
+			}
+			list.appendChild(art);
+		});
+	}
+
+	function snapshot() { return fetch('assets/releases.json').then(function (r) { return r.json(); }); }
+	fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=20', { headers: { Accept: 'application/vnd.github+json' } })
+		.then(function (r) { if (!r.ok) { throw new Error('api'); } return r.json(); })
+		.then(render)
+		.catch(function () { return snapshot().then(render); })
+		.catch(function () { list.textContent = 'Could not load the release notes. See GitHub for the full list.'; });
+})();
