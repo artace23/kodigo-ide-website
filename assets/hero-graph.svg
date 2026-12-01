@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" width="900" height="640" fill="none" aria-hidden="true">
+<style>
+	.e { stroke: #2b303b; stroke-width: 1; }
+	.n { fill: #12151b; stroke: #3a4150; stroke-width: 1.2; }
+	.l1 { stroke: #e8a44a; stroke-opacity: .55; stroke-width: 1.2; }
+	.l2 { stroke: #e8a44a; stroke-opacity: .28; stroke-width: 1; }
+	.flow { stroke: #f3c27d; stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 14 400; animation: flow 7s linear infinite; }
+	.hub { fill: #1a1510; stroke: #e8a44a; stroke-width: 1.6; }
+	.ring { stroke: #e8a44a; stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: ring 4.5s ease-out infinite; }
+	.nl { fill: #6b7384; font: 11px "Cascadia Mono", Consolas, ui-monospace, monospace; letter-spacing: .02em; }
+	.hl { fill: #e8a44a; fill-opacity: .9; font: 11.5px "Cascadia Mono", Consolas, ui-monospace, monospace; letter-spacing: .02em; }
+	@keyframes flow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -414; } }
+	@keyframes ring { 0% { transform: scale(1); opacity: .55; } 70%, 100% { transform: scale(3.2); opacity: 0; } }
+	@media (prefers-reduced-motion: reduce) { .flow, .ring { animation: none; } .ring { opacity: 0; } }
+</style>
+<defs>
+	<linearGradient id="fadeX" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000"/><stop offset=".34" stop-color="#fff"/></linearGradient>
+	<linearGradient id="fadeY" x1="0" x2="0" y1="0" y2="1"><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+	<mask id="mx" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="640"><rect width="900" height="640" fill="url(#fadeX)"/></mask>
+	<mask id="my" maskUnits="userSpaceOnUse" x="0" y="0" width="900" height="640"><rect width="900" height="640" fill="url(#fadeY)"/></mask>
+</defs>
+<g mask="url(#mx)"><g mask="url(#my)">
+	<line class="e" x1="350.7" y1="152.0" x2="428.1" y2="157.6"/>
+	<line class="e" x1="350.7" y1="152.0" x2="392.1" y2="236.9"/>
+	<line class="e" x1="828.8" y1="516.4" x2="726.6" y2="528.4"/>
+	<line class="e" x1="793.0" y1="52.0" x2="858.3" y2="57.5"/>
+	<line class="e" x1="793.0" y1="52.0" x2="740.2" y2="129.9"/>
+	<line class="e" x1="414.1" y1="536.0" x2="326.4" y2="544.4"/>
+	<line class="e" x1="414.1" y1="536.0" x2="406.3" y2="446.0"/>
+	<line class="e" x1="844.4" y1="308.5" x2="773.2" y2="286.1"/>
+	<line class="e" x1="844.4" y1="308.5" x2="822.7" y2="406.6"/>
+	<line class="e" x1="158.2" y1="375.4" x2="204.6" y2="450.9"/>
+	<line class="e" x1="158.2" y1="375.4" x2="275.2" y2="340.8"/>
+	<line class="e" x1="171.2" y1="53.9" x2="239.0" y2="117.8"/>
+	<line class="e" x1="384.5" y1="365.1" x2="406.3" y2="446.0"/>
+	<line class="e" x1="384.5" y1="365.1" x2="321.7" y2="453.1"/>
+	<line class="e" x1="575.4" y1="66.5" x2="687.6" y2="69.9"/>
+	<line class="e" x1="626.1" y1="505.9" x2="530.9" y2="530.4"/>
+	<line class="e" x1="174.8" y1="532.7" x2="204.6" y2="450.9"/>
+	<line class="e" x1="174.8" y1="532.7" x2="326.4" y2="544.4"/>
+	<line class="e" x1="211.7" y1="208.6" x2="239.0" y2="117.8"/>
+	<line class="e" x1="211.7" y1="208.6" x2="304.9" y2="248.7"/>
+	<line class="e" x1="717.8" y1="417.3" x2="698.2" y2="324.1"/>
+	<line class="e" x1="717.8" y1="417.3" x2="822.7" y2="406.6"/>
+	<line class="e" x1="441.7" y1="42.7" x2="428.1" y2="157.6"/>
+	<line class="e" x1="293.4" y1="32.2" x2="239.0" y2="117.8"/>
+	<line class="e" x1="293.4" y1="32.2" x2="171.2" y2="53.9"/>
+	<line class="e" x1="687.6" y1="69.9" x2="740.2" y2="129.9"/>
+	<line class="e" x1="687.6" y1="69.9" x2="621.7" y2="148.6"/>
+	<line class="e" x1="275.2" y1="340.8" x2="304.9" y2="248.7"/>
+	<line class="e" x1="275.2" y1="340.8" x2="384.5" y2="365.1"/>
+	<line class="e" x1="842.4" y1="199.1" x2="844.4" y2="308.5"/>
+	<line class="e" x1="530.9" y1="530.4" x2="414.1" y2="536.0"/>
+	<line class="e" x1="530.9" y1="530.4" x2="518.8" y2="408.3"/>
+	<line class="e" x1="321.7" y1="453.1" x2="406.3" y2="446.0"/>
+	<line class="e" x1="326.4" y1="544.4" x2="321.7" y2="453.1"/>
+	<line class="e" x1="326.4" y1="544.4" x2="406.3" y2="446.0"/>
+	<line class="e" x1="621.7" y1="148.6" x2="740.2" y2="129.9"/>
+	<line class="e" x1="304.9" y1="248.7" x2="392.1" y2="236.9"/>
+	<line class="e" x1="304.9" y1="248.7" x2="350.7" y2="152.0"/>
+	<line class="e" x1="491.7" y1="314.9" x2="496.8" y2="202.7"/>
+	<line class="e" x1="726.6" y1="528.4" x2="626.1" y2="505.9"/>
+	<line class="e" x1="698.2" y1="324.1" x2="773.2" y2="286.1"/>
+	<line class="e" x1="822.7" y1="406.6" x2="828.8" y2="516.4"/>
+	<line class="e" x1="740.2" y1="129.9" x2="723.4" y2="217.2"/>
+	<line class="e" x1="204.6" y1="450.9" x2="321.7" y2="453.1"/>
+	<line class="e" x1="204.6" y1="450.9" x2="275.2" y2="340.8"/>
+	<line class="e" x1="239.0" y1="117.8" x2="350.7" y2="152.0"/>
+	<line class="e" x1="392.1" y1="236.9" x2="428.1" y2="157.6"/>
+	<line class="e" x1="773.2" y1="286.1" x2="842.4" y2="199.1"/>
+	<line class="e" x1="858.3" y1="57.5" x2="842.4" y2="199.1"/>
+	<line class="l2" x1="605.1" y1="324.8" x2="698.2" y2="324.1"/>
+	<line class="l2" x1="496.8" y1="202.7" x2="428.1" y2="157.6"/>
+	<line class="l2" x1="575.4" y1="66.5" x2="621.7" y2="148.6"/>
+	<line class="l2" x1="518.8" y1="408.3" x2="491.7" y2="314.9"/>
+	<line class="l2" x1="723.4" y1="217.2" x2="773.2" y2="286.1"/>
+	<line class="l1" x1="605.1" y1="324.8" x2="581.4" y2="224.4"/>
+	<line class="l1" x1="496.8" y1="202.7" x2="581.4" y2="224.4"/>
+	<line class="l1" x1="621.7" y1="148.6" x2="581.4" y2="224.4"/>
+	<line class="l1" x1="581.4" y1="224.4" x2="491.7" y2="314.9"/>
+	<line class="l1" x1="581.4" y1="224.4" x2="723.4" y2="217.2"/>
+	<line class="flow" stroke-dashoffset="0" x1="605.1" y1="324.8" x2="581.4" y2="224.4" />
+	<line class="flow" stroke-dashoffset="-83" x1="496.8" y1="202.7" x2="581.4" y2="224.4" />
+	<line class="flow" stroke-dashoffset="-166" x1="621.7" y1="148.6" x2="581.4" y2="224.4" />
+	<line class="flow" stroke-dashoffset="-249" x1="581.4" y1="224.4" x2="491.7" y2="314.9" />
+	<line class="flow" stroke-dashoffset="-332" x1="581.4" y1="224.4" x2="723.4" y2="217.2" />
+	<circle class="n" cx="350.7" cy="152.0" r="6"/>
+	<circle class="n" cx="828.8" cy="516.4" r="2.5"/>
+	<circle class="n" cx="793.0" cy="52.0" r="3"/>
+	<circle class="n" cx="414.1" cy="536.0" r="6"/>
+	<circle class="n" cx="605.1" cy="324.8" r="4"/>
+	<circle class="n" cx="844.4" cy="308.5" r="3.5"/>
+	<circle class="n" cx="158.2" cy="375.4" r="3.5"/>
+	<circle class="n" cx="171.2" cy="53.9" r="3.5"/>
+	<circle class="n" cx="384.5" cy="365.1" r="2.5"/>
+	<circle class="n" cx="575.4" cy="66.5" r="5"/>
+	<circle class="n" cx="723.4" cy="217.2" r="5"/>
+	<circle class="n" cx="626.1" cy="505.9" r="3"/>
+	<circle class="n" cx="174.8" cy="532.7" r="5"/>
+	<circle class="n" cx="211.7" cy="208.6" r="5"/>
+	<circle class="n" cx="496.8" cy="202.7" r="3"/>
+	<circle class="n" cx="717.8" cy="417.3" r="5"/>
+	<circle class="n" cx="441.7" cy="42.7" r="6"/>
+	<circle class="n" cx="293.4" cy="32.2" r="3"/>
+	<circle class="n" cx="518.8" cy="408.3" r="2.5"/>
+	<circle class="n" cx="687.6" cy="69.9" r="5"/>
+	<circle class="n" cx="275.2" cy="340.8" r="3"/>
+	<circle class="n" cx="842.4" cy="199.1" r="6"/>
+	<circle class="n" cx="530.9" cy="530.4" r="5"/>
+	<circle class="n" cx="321.7" cy="453.1" r="4"/>
+	<circle class="n" cx="326.4" cy="544.4" r="5"/>
+	<circle class="n" cx="621.7" cy="148.6" r="2.5"/>
+	<circle class="n" cx="304.9" cy="248.7" r="5"/>
+	<circle class="n" cx="491.7" cy="314.9" r="5"/>
+	<circle class="n" cx="726.6" cy="528.4" r="2.5"/>
+	<circle class="n" cx="698.2" cy="324.1" r="4"/>
+	<circle class="n" cx="406.3" cy="446.0" r="3"/>
+	<circle class="n" cx="822.7" cy="406.6" r="3"/>
+	
+	<circle class="n" cx="740.2" cy="129.9" r="3.5"/>
+	<circle class="n" cx="204.6" cy="450.9" r="4"/>
+	<circle class="n" cx="239.0" cy="117.8" r="2.5"/>
+	<circle class="n" cx="392.1" cy="236.9" r="2.5"/>
+	<circle class="n" cx="773.2" cy="286.1" r="3"/>
+	<circle class="n" cx="858.3" cy="57.5" r="6"/>
+	<circle class="n" cx="428.1" cy="157.6" r="3.5"/>
+	<circle class="ring" cx="581.4" cy="224.4" r="9"/>
+	<circle class="hub" cx="581.4" cy="224.4" r="9"/>
+	<text class="hl" x="598.4" y="228.4">router.js</text>
+	<text class="nl" x="632.2" y="152.6">db.js</text>
+	<text class="nl" x="504.7" y="318.9">server.js</text>
+	<text class="nl" x="588.4" y="70.5">logger.js</text>
+	<text class="nl" x="700.6" y="73.9">users.js</text>
+	<text class="nl" x="784.2" y="290.1">format.js</text>
+	<text class="nl" x="364.7" y="156.0">config.js</text>
+</g></g>
+</svg>
