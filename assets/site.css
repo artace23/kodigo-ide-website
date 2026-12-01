@@ -342,3 +342,14 @@ pre code { background: none; border: 0; padding: 0; }
 	.art-graph::before { width: 130vw; left: -40vw; }
 	.art-history::before, .art-log::before { width: 120vw; right: -34vw; }
 }
+
+/* The thread: a line that links the section artworks. Drawn by app.js, only where the side margins are wide enough. */
+main#main { position: relative; isolation: isolate; }   /* its own layer, so the thread (z-index -1) paints above the page background */
+.thread { position: absolute; left: 0; top: 0; z-index: -1; pointer-events: none; overflow: visible; }
+.thread .t-base { fill: none; stroke: #363c49; stroke-width: 1.3; }
+.thread .t-lit { fill: none; stroke: #e8a44a; stroke-opacity: .8; stroke-width: 1.4; stroke-linecap: round; }
+.thread .t-stub { fill: none; stroke: #e8a44a; stroke-opacity: .3; stroke-width: 1; }
+.thread .t-node { fill: #0a0b0e; stroke: #3a4150; stroke-width: 1.2; transition: stroke .35s, fill .35s; }
+.thread .t-node.on { fill: #1a1510; stroke: #e8a44a; }
+.thread.static .t-lit { stroke-opacity: .32; }
+@media (max-width: 1239px) { .thread { display: none; } }

@@ -131,6 +131,88 @@
 		video.poster = posterFor(0); label(); sync();
 	}
 
+	// ---- The thread: one line that links the section artworks, node to node, down the page. ----
+	// ---- It runs in the side margins and the empty gaps between sections (never across text), lights up in ----
+	// ---- amber as you scroll, and is drawn only where the margins are wide enough. Static for reduced motion. ----
+	(function () {
+		var mainEl = $('main#main');
+		var anchors = [
+			{ el: $('.hero'), hub: [0.6460, 0.3506] },        // the lit node of each artwork, as a fraction of its box
+			{ el: $('#features'), hub: [0.5, 0.5] },
+			{ el: $('#philosophy'), hub: [0.2408, 0.5397] },
+			{ el: $('#previous'), hub: [0.8726, 0.5] }
+		];
+		if (!mainEl || !$('#download') || !anchors.every(function (a) { return a.el; })) { return; }
+		var NS = 'http://www.w3.org/2000/svg';
+		var wide = window.matchMedia('(min-width: 1240px)');
+		var svg = null, lit = null, nodes = [], total = 0, ticking = false;
+
+		function el(name, attrs) { var e = document.createElementNS(NS, name); Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); }); return e; }
+		function pseudoBox(section) {
+			var r = section.getBoundingClientRect(), cs = getComputedStyle(section, '::before');
+			var w = parseFloat(cs.width), h = parseFloat(cs.height), x = parseFloat(cs.left), y = parseFloat(cs.top);
+			if (isNaN(x)) { x = r.width - parseFloat(cs.right) - w; }
+			if (isNaN(y)) { y = r.height - parseFloat(cs.bottom) - h; }
+			return { x: r.left + window.scrollX + x, y: r.top + window.scrollY + y, w: w, h: h };
+		}
+		function rounded(pts, r) {          // straight runs joined by small rounded corners
+			var d = 'M' + pts[0].x.toFixed(1) + ' ' + pts[0].y.toFixed(1);
+			for (var i = 1; i < pts.length - 1; i++) {
+				var a = pts[i - 1], b = pts[i], c = pts[i + 1];
+				var l1 = Math.hypot(b.x - a.x, b.y - a.y), l2 = Math.hypot(c.x - b.x, c.y - b.y), k = Math.min(r, l1 / 2, l2 / 2);
+				var p1 = { x: b.x - (b.x - a.x) / l1 * k, y: b.y - (b.y - a.y) / l1 * k }, p2 = { x: b.x + (c.x - b.x) / l2 * k, y: b.y + (c.y - b.y) / l2 * k };
+				d += ' L' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q' + b.x.toFixed(1) + ' ' + b.y.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+			}
+			var e = pts[pts.length - 1];
+			return d + ' L' + e.x.toFixed(1) + ' ' + e.y.toFixed(1);
+		}
+		function remove() { if (svg && svg.parentNode) { svg.parentNode.removeChild(svg); } svg = lit = null; nodes = []; }
+		function layout() {
+			if (!wide.matches) { remove(); return; }
+			var mr = mainEl.getBoundingClientRect(), ox = mr.left + window.scrollX, oy = mr.top + window.scrollY;
+			var cr = $('.container', anchors[0].el).getBoundingClientRect();
+			var gap = Math.max(0, mr.right - cr.right) / 2;
+			var R = cr.right + gap - ox, L = cr.left - gap - ox;
+			var hubs = anchors.map(function (a) { var b = pseudoBox(a.el); return { x: b.x + a.hub[0] * b.w - ox, y: b.y + a.hub[1] * b.h - oy }; });
+			var y1 = $('#philosophy').getBoundingClientRect().top + window.scrollY - oy + 56;   // middle of the empty gap before Philosophy
+			var y2 = $('#download').getBoundingClientRect().top + window.scrollY - oy + 56;     // middle of the empty gap before Download
+			var h = hubs[0], f = hubs[1], p = hubs[2], a = hubs[3];
+			var pts = [h, { x: R, y: h.y }, { x: R, y: y1 }, { x: L, y: y1 }, { x: L, y: y2 }, { x: R, y: y2 }, { x: R, y: a.y }, a];
+			var d = rounded(pts, 16);
+			remove();
+			svg = el('svg', { 'class': 'thread', width: mr.width, height: mr.height, viewBox: '0 0 ' + mr.width + ' ' + mr.height, 'aria-hidden': 'true' });
+			svg.appendChild(el('path', { 'class': 't-stub', d: 'M' + R.toFixed(1) + ' ' + f.y.toFixed(1) + ' L' + f.x.toFixed(1) + ' ' + f.y.toFixed(1) }));
+			svg.appendChild(el('path', { 'class': 't-stub', d: 'M' + L.toFixed(1) + ' ' + p.y.toFixed(1) + ' L' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) }));
+			var base = el('path', { 'class': 't-base', d: d }); svg.appendChild(base);
+			lit = el('path', { 'class': 't-lit', d: d }); svg.appendChild(lit);
+			total = base.getTotalLength(); lit.style.strokeDasharray = total + ' ' + total;
+			nodes = [[R, h.y], [R, f.y], [R, y1], [L, y1], [L, p.y], [L, y2], [R, y2], [R, a.y]].map(function (n) {
+				var c = el('circle', { 'class': 't-node', cx: n[0].toFixed(1), cy: n[1].toFixed(1), r: 3.6 }); svg.appendChild(c); return { c: c, y: n[1] };
+			});
+			mainEl.insertBefore(svg, mainEl.firstChild);
+			if (reduceMotion) { svg.classList.add('static'); lit.style.strokeDashoffset = '0'; nodes.forEach(function (n) { n.c.classList.add('on'); }); }
+			else { update(); }
+		}
+		function update() {
+			ticking = false;
+			if (!svg || reduceMotion) { return; }
+			var target = window.scrollY + window.innerHeight * 0.6 - (mainEl.getBoundingClientRect().top + window.scrollY);
+			var lo = 0, hi = total;
+			for (var i = 0; i < 18; i++) { var mid = (lo + hi) / 2; if (lit.getPointAtLength(mid).y < target) { lo = mid; } else { hi = mid; } }
+			var len = target <= lit.getPointAtLength(0).y ? 0 : target >= lit.getPointAtLength(total).y ? total : hi;
+			lit.style.strokeDashoffset = String(total - len);
+			nodes.forEach(function (n) { n.c.classList.toggle('on', n.y <= target); });
+		}
+		window.addEventListener('scroll', function () { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }, { passive: true });
+		var later = null; var relayout = function () { clearTimeout(later); later = setTimeout(layout, 120); };
+		window.addEventListener('resize', relayout);
+		if (wide.addEventListener) { wide.addEventListener('change', layout); }
+		if ('ResizeObserver' in window) { new ResizeObserver(relayout).observe(mainEl); }   // content changes (language, archive rows) move the anchors
+		window.addEventListener('load', layout);
+		root.addEventListener('kodigo-lang', relayout);
+		layout();
+	})();
+
 	// ---- Docs: highlight the section being read in the sidebar ----
 	var side = $('.side');
 	if (side && 'IntersectionObserver' in window) {
