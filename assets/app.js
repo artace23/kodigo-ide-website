@@ -104,6 +104,54 @@
 		pre.appendChild(btn);
 	});
 
+	// ---- Previous versions: older installers listed on this site, each with its checksum ----
+	var vbox = $('#versions');
+	if (vbox) {
+		var vprefix = 'https://github.com/' + REPO + '/releases/download/';
+		var bi = function (fil, en) {
+			var f = document.createDocumentFragment();
+			var a = document.createElement('span'); a.className = 'fil'; a.textContent = fil;
+			var b = document.createElement('span'); b.className = 'en'; b.textContent = en;
+			f.appendChild(a); f.appendChild(b); return f;
+		};
+		var showVersions = function (all) {
+			var list = all.filter(function (r) { return !r.draft && (r.assets || []).some(function (x) { return /^Kodigo-IDE-Setup-.*\.exe$/.test(x.name); }); });
+			var latest = list.filter(function (r) { return !r.prerelease; })[0];
+			list = list.filter(function (r) { return r !== latest; });
+			vbox.textContent = '';
+			if (!list.length) { var p = document.createElement('p'); p.className = 'quiet'; p.appendChild(bi('Wala pang mas lumang bersyon.', 'No earlier versions yet.')); vbox.appendChild(p); return; }
+			list.forEach(function (r) {
+				var exe = r.assets.filter(function (x) { return /^Kodigo-IDE-Setup-.*\.exe$/.test(x.name); })[0];
+				var row = document.createElement('div'); row.className = 'vrow';
+				var v = document.createElement('div'); v.className = 'v'; v.textContent = String(r.tag_name || '');
+				if (r.prerelease) { var pb = document.createElement('span'); pb.className = 'badge'; pb.textContent = 'Pre-release'; v.appendChild(pb); }
+				row.appendChild(v);
+				var when = document.createElement('div'); when.className = 'when';
+				if (r.published_at) {
+					var d = new Date(r.published_at), o = { year: 'numeric', month: 'long', day: 'numeric' };
+					var wf = document.createElement('span'); wf.className = 'fil'; wf.textContent = d.toLocaleDateString('fil-PH', o);
+					var we = document.createElement('span'); we.className = 'en'; we.textContent = d.toLocaleDateString('en-US', o);
+					when.appendChild(wf); when.appendChild(we);
+				}
+				row.appendChild(when);
+				var size = document.createElement('div'); size.className = 'size'; size.textContent = Math.round(exe.size / 1048576) + ' MB'; row.appendChild(size);
+				var sha = document.createElement('div'); sha.className = 'sha';
+				sha.textContent = typeof exe.digest === 'string' && /^sha256:[0-9a-f]{64}$/i.test(exe.digest) ? exe.digest.slice(7).toLowerCase() : '';
+				row.appendChild(sha);
+				if (typeof exe.browser_download_url === 'string' && exe.browser_download_url.indexOf(vprefix) === 0) {
+					var dl = document.createElement('a'); dl.className = 'btn sm'; dl.href = exe.browser_download_url; dl.rel = 'noopener';
+					dl.appendChild(bi('I-download', 'Download')); row.appendChild(dl);
+				}
+				vbox.appendChild(row);
+			});
+		};
+		fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
+			.then(function (r) { if (!r.ok) { throw new Error('api'); } return r.json(); })
+			.catch(function () { return fetch('assets/releases.json').then(function (r) { return r.json(); }); })
+			.then(showVersions)
+			.catch(function () { vbox.textContent = ''; var p = document.createElement('p'); p.className = 'quiet'; p.appendChild(bi('Hindi ma-load ang listahan ng mga bersyon ngayon.', 'The list of versions could not be loaded right now.')); vbox.appendChild(p); });
+	}
+
 	// ---- Latest release: version, size, SHA-256 and the direct installer link ----
 	var targets = $$('[data-dl]');
 	if (targets.length || $('[data-fill]')) {

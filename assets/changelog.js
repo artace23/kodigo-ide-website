@@ -62,8 +62,10 @@
 			if (r.prerelease) { var pb = document.createElement('span'); pb.className = 'badge'; pb.textContent = 'Pre-release'; when.appendChild(pb); }
 			art.appendChild(when);
 			var body = markdown(r.body, r.name || r.tag_name);
-			if (typeof r.html_url === 'string' && r.html_url.indexOf('https://github.com/' + REPO + '/') === 0) {
-				var a = document.createElement('a'); a.className = 'more'; a.href = r.html_url; a.rel = 'noopener'; a.textContent = 'GitHub →'; body.appendChild(a);
+			var exe = (r.assets || []).filter(function (x) { return /^Kodigo-IDE-Setup-.*\.exe$/.test(x.name); })[0];
+			if (exe && typeof exe.browser_download_url === 'string' && exe.browser_download_url.indexOf('https://github.com/' + REPO + '/releases/download/') === 0) {
+				var a = document.createElement('a'); a.className = 'more'; a.href = exe.browser_download_url; a.rel = 'noopener';
+				a.textContent = document.documentElement.lang === 'en' ? 'Download ' + exe.name : 'I-download ang ' + exe.name; body.appendChild(a);
 			}
 			art.appendChild(body);
 			list.appendChild(art);
