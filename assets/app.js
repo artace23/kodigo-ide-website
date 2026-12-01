@@ -79,7 +79,10 @@
 			var cur = activeVideo();
 			vids.forEach(function (v) { if (v !== cur) { v.pause(); } });
 			if (!cur) { return; }
-			if (inView && !userPaused && !document.hidden) { var p = cur.play(); if (p && p.catch) { p.catch(function () { /* autoplay blocked: the poster stays */ }); } } else { cur.pause(); }
+			if (inView && !userPaused && !document.hidden) {
+				// the file is chosen only now, so nothing downloads unless the video is going to play
+				if (!cur.getAttribute('src')) { cur.src = (window.innerWidth <= 800 || saveData) ? cur.getAttribute('data-sm') : cur.getAttribute('data-hd'); }
+				var p = cur.play(); if (p && p.catch) { p.catch(function () { /* autoplay blocked: the poster stays */ }); } } else { cur.pause(); }
 		};
 		if ('IntersectionObserver' in window) {
 			new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; syncVideo(); }, { threshold: 0.25 }).observe($('.video-frame'));
