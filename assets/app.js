@@ -60,37 +60,75 @@
 		}
 	}
 
-	// ---- Hero walkthrough: a muted, looping video. Plays only while visible, in the active language; ----
-	// ---- still (poster only) for reduced motion or Data Saver; the visitor can pause it. ----
-	var vids = $$('.hero-video');
-	var toggle = $('.video-toggle');
-	if (vids.length) {
+	// ---- Hero walkthrough: five short chapters recorded from the real app, shown as tabs. ----
+	// ---- One chapter plays at a time, in the active language, and the next starts when it ends. ----
+	// ---- It plays only while visible, stays still (poster only) for reduced motion or Data Saver until ----
+	// ---- a chapter is chosen, and can be paused. ----
+	var stage = $('#player');
+	if (stage) {
+		var video = $('.chapter-video', stage);
+		var tabs = $$('.chapter', stage);
+		var toggle = $('.video-toggle', stage);
 		var saveData = !!(navigator.connection && navigator.connection.saveData);
+		var small = window.innerWidth <= 800 || saveData;
 		var userPaused = reduceMotion || saveData;
-		var inView = false;
-		var activeVideo = function () { return vids.filter(function (v) { return v.getAttribute('data-lang') === root.getAttribute('lang'); })[0]; };
-		var labelToggle = function () {
-			if (!toggle) { return; }
-			var en = root.getAttribute('lang') === 'en';
-			toggle.setAttribute('aria-pressed', String(userPaused));
-			toggle.setAttribute('aria-label', userPaused ? (en ? 'Play animation' : 'I-play ang animation') : (en ? 'Pause animation' : 'I-pause ang animation'));
+		var inView = false, idx = 0, loaded = -1, loadedLang = '';
+		var lang = function () { return root.getAttribute('lang') === 'en' ? 'en' : 'fil'; };
+		var fileFor = function (i) { return 'assets/video/ch' + (i + 1) + '-' + lang() + (small ? '-sm' : '') + '.mp4'; };
+		var posterFor = function (i) { return 'assets/video/ch' + (i + 1) + '-poster-' + lang() + '.webp'; };
+		var setBar = function (i, f) { var b = $('.ch-bar b', tabs[i]); if (b) { b.style.width = (Math.max(0, Math.min(1, f)) * 100) + '%'; } };
+		var label = function () {
+			var en = lang() === 'en';
+			if (toggle) {
+				toggle.setAttribute('aria-pressed', String(userPaused));
+				toggle.setAttribute('aria-label', userPaused ? (en ? 'Play animation' : 'I-play ang animation') : (en ? 'Pause animation' : 'I-pause ang animation'));
+			}
+			video.setAttribute('aria-label', tabs[idx].getAttribute('data-label-' + lang()) || '');
+			video.setAttribute('aria-labelledby', tabs[idx].id);
 		};
-		var syncVideo = function () {
-			var cur = activeVideo();
-			vids.forEach(function (v) { if (v !== cur) { v.pause(); } });
-			if (!cur) { return; }
-			if (inView && !userPaused && !document.hidden) {
-				// the file is chosen only now, so nothing downloads unless the video is going to play
-				if (!cur.getAttribute('src')) { cur.src = (window.innerWidth <= 800 || saveData) ? cur.getAttribute('data-sm') : cur.getAttribute('data-hd'); }
-				var p = cur.play(); if (p && p.catch) { p.catch(function () { /* autoplay blocked: the poster stays */ }); } } else { cur.pause(); }
+		var select = function (i) {
+			idx = i;
+			tabs.forEach(function (t, n) { var on = n === i; t.setAttribute('aria-selected', String(on)); t.setAttribute('tabindex', on ? '0' : '-1'); if (!on) { setBar(n, 0); } });
+			label();
+			// on phones the tab strip scrolls sideways: keep the active chapter in view without moving the page
+			var strip = tabs[i].parentElement;
+			if (strip.scrollWidth > strip.clientWidth + 2) { strip.scrollTo({ left: Math.max(0, tabs[i].offsetLeft - 12), behavior: reduceMotion ? 'auto' : 'smooth' }); }
 		};
+		var warm = function (i) {   // let the browser fetch the next chapter quietly
+			if (small && !saveData) { /* phones still prefetch the light file */ }
+			if (saveData || i < 0 || i >= tabs.length) { return; }
+			var l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'video'; l.href = fileFor(i); document.head.appendChild(l);
+		};
+		var play = function () { var p = video.play(); if (p && p.catch) { p.catch(function () { /* autoplay blocked: the poster stays */ }); } };
+		var show = function (i, andPlay) {
+			select(i);
+			if (loaded !== i || loadedLang !== lang()) { video.poster = posterFor(i); video.src = fileFor(i); loaded = i; loadedLang = lang(); video.load(); }
+			else if (andPlay) { video.currentTime = 0; }
+			setBar(i, 0);
+			if (andPlay) { play(); }
+		};
+		var sync = function () {
+			if (inView && !userPaused && !document.hidden) { if (loaded < 0) { show(idx, true); } else { play(); } }
+			else if (loaded >= 0) { video.pause(); }
+		};
+		video.addEventListener('timeupdate', function () { if (video.duration) { setBar(idx, video.currentTime / video.duration); } });
+		video.addEventListener('playing', function () { warm((idx + 1) % tabs.length); });
+		video.addEventListener('ended', function () { setBar(idx, 1); if (!userPaused) { show((idx + 1) % tabs.length, true); } });
+		tabs.forEach(function (t, n) {
+			t.addEventListener('click', function () { userPaused = false; label(); show(n, true); });
+			t.addEventListener('keydown', function (e) {
+				var k = e.key, to = k === 'ArrowRight' ? (n + 1) % tabs.length : k === 'ArrowLeft' ? (n + tabs.length - 1) % tabs.length : k === 'Home' ? 0 : k === 'End' ? tabs.length - 1 : -1;
+				if (to < 0) { return; }
+				e.preventDefault(); tabs[to].focus(); userPaused = false; label(); show(to, true);
+			});
+		});
+		if (toggle) { toggle.addEventListener('click', function () { userPaused = !userPaused; label(); sync(); }); }
 		if ('IntersectionObserver' in window) {
-			new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; syncVideo(); }, { threshold: 0.25 }).observe($('.video-frame'));
+			new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe($('.video-frame', stage));
 		} else { inView = true; }
-		document.addEventListener('visibilitychange', syncVideo);
-		root.addEventListener('kodigo-lang', function () { labelToggle(); syncVideo(); });
-		if (toggle) { toggle.addEventListener('click', function () { userPaused = !userPaused; labelToggle(); syncVideo(); }); }
-		labelToggle(); syncVideo();
+		document.addEventListener('visibilitychange', sync);
+		root.addEventListener('kodigo-lang', function () { video.poster = posterFor(idx); label(); if (loaded >= 0) { show(idx, !userPaused && inView); } });
+		video.poster = posterFor(0); label(); sync();
 	}
 
 	// ---- Docs: highlight the section being read in the sidebar ----
@@ -137,6 +175,30 @@
 		pre.appendChild(btn);
 	});
 
+	// ---- One shared GitHub call: the releases list, kept for 10 minutes in this browser tab. ----
+	// ---- The download box, the archive and the changelog all read from it, so a visit costs at most one ----
+	// ---- request (GitHub allows 60 an hour per address for anonymous callers). ----
+	var releasesPromise = null;
+	function getReleases() {
+		if (releasesPromise) { return releasesPromise; }
+		try {
+			var c = JSON.parse(sessionStorage.getItem('kodigo-releases'));
+			if (c && Array.isArray(c.d) && Date.now() - c.t < 600000) { releasesPromise = Promise.resolve(c.d); return releasesPromise; }
+		} catch (e) { /* storage unavailable */ }
+		releasesPromise = fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
+			.then(function (r) { if (!r.ok) { throw new Error('api ' + r.status); } return r.json(); })
+			.then(function (d) {
+				var slim = d.map(function (r) {
+					return { tag_name: r.tag_name, name: r.name, published_at: r.published_at, html_url: r.html_url, prerelease: r.prerelease, draft: r.draft, body: r.body,
+						assets: (r.assets || []).map(function (a) { return { name: a.name, size: a.size, digest: a.digest, browser_download_url: a.browser_download_url }; }) };
+				});
+				try { sessionStorage.setItem('kodigo-releases', JSON.stringify({ t: Date.now(), d: slim })); } catch (e) { /* full or blocked */ }
+				return slim;
+			});
+		return releasesPromise;
+	}
+	window.KodigoReleases = { get: getReleases };
+
 	// ---- Previous versions: older installers listed on this site, each with its checksum ----
 	var vbox = $('#versions');
 	if (vbox) {
@@ -178,9 +240,8 @@
 				vbox.appendChild(row);
 			});
 		};
-		fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } })
-			.then(function (r) { if (!r.ok) { throw new Error('api'); } return r.json(); })
-			.catch(function () { return fetch('assets/releases.json').then(function (r) { return r.json(); }); })
+		getReleases()
+			.catch(function () { return fetch('assets/releases.json').then(function (r) { return r.json(); }); })   // saved copy if GitHub is unreachable
 			.then(showVersions)
 			.catch(function () { vbox.textContent = ''; var p = document.createElement('p'); p.className = 'quiet'; p.appendChild(bi('Hindi ma-load ang listahan ng mga bersyon ngayon.', 'The list of versions could not be loaded right now.')); vbox.appendChild(p); });
 	}
@@ -188,9 +249,9 @@
 	// ---- Latest release: version, size, SHA-256 and the direct installer link ----
 	var targets = $$('[data-dl]');
 	if (targets.length || $('[data-fill]')) {
-		fetch('https://api.github.com/repos/' + REPO + '/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
-			.then(function (r) { return r.ok ? r.json() : null; })
-			.then(function (rel) {
+		getReleases()   // no saved-copy fallback here: a stale version or checksum next to a fresh download would mislead
+			.then(function (list) {
+				var rel = list.filter(function (r) { return !r.draft && !r.prerelease; })[0];
 				if (!rel || !rel.assets) { return; }
 				var exe = rel.assets.filter(function (a) { return /^Kodigo-IDE-Setup-.*\.exe$/.test(a.name); })[0];
 				if (!exe) { return; }

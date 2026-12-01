@@ -74,13 +74,39 @@
 				<span class="fil">Bumubukas sa Filipino, may English</span><span class="en">Opens in Filipino, English included</span>
 			</p>
 		</div>
-		<figure class="hero-shot reveal">
+		<figure class="hero-shot reveal" id="player">
 			<div class="frame video-frame">
-				<video class="fil hero-video" data-lang="fil" data-hd="assets/video/hero-fil.mp4" data-sm="assets/video/hero-fil-sm.mp4" muted loop playsinline preload="none" poster="assets/video/hero-poster-fil.webp" width="1920" height="1080" aria-label="Maikling walkthrough ng Kodigo IDE na walang tunog: pagpili ng mga file at pagbabago ng Epekto ng Pagbabago, pagbubukas ng X-Ray graph, at ang menu ng Kodigo." tabindex="-1"></video>
-				<video class="en hero-video" data-lang="en" data-hd="assets/video/hero-en.mp4" data-sm="assets/video/hero-en-sm.mp4" muted loop playsinline preload="none" poster="assets/video/hero-poster-en.webp" width="1920" height="1080" aria-label="A short silent walkthrough of Kodigo IDE: selecting files and watching Change Impact update, opening the X-Ray graph, and the Kodigo menu." tabindex="-1"></video>
+				<video class="chapter-video" id="ch-panel" role="tabpanel" aria-labelledby="ch-tab-1" muted playsinline preload="none" poster="assets/video/ch1-poster-fil.webp" width="1920" height="1080" aria-label="Ang Inspektor at Epekto ng Pagbabago ay sumusunod sa file na pinipili mo." tabindex="-1"></video>
 				<button class="video-toggle" type="button" aria-pressed="false" aria-label="Pause animation">
 					<svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
 					<svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+				</button>
+			</div>
+			<div class="chapters" role="tablist" aria-label="Kodigo highlights">
+				<button class="chapter" type="button" role="tab" id="ch-tab-1" aria-selected="true" aria-controls="ch-panel" tabindex="0" data-ch="1" data-label-fil="Ang Inspektor at Epekto ng Pagbabago ay sumusunod sa file na pinipili mo." data-label-en="The Inspector and Change Impact panels follow the file you select.">
+					<i class="ch-bar" aria-hidden="true"><b></b></i>
+					<span class="ch-title"><span class="fil">Change Impact</span><span class="en">Change Impact</span></span>
+					<span class="ch-desc"><span class="fil">Pumili ng file at tingnan kung ano ang umaasa rito.</span><span class="en">Select a file and see what depends on it.</span></span>
+				</button>
+				<button class="chapter" type="button" role="tab" id="ch-tab-2" aria-selected="false" aria-controls="ch-panel" tabindex="-1" data-ch="2" data-label-fil="Ang X-Ray graph ng proyekto, sa Files at Folders na tanaw." data-label-en="The X-Ray graph of the project, in Files and Folders views.">
+					<i class="ch-bar" aria-hidden="true"><b></b></i>
+					<span class="ch-title"><span class="fil">X-Ray</span><span class="en">X-Ray</span></span>
+					<span class="ch-desc"><span class="fil">Tingnan kung paano nag-i-import ang mga file sa isa't isa.</span><span class="en">See how your files import each other.</span></span>
+				</button>
+				<button class="chapter" type="button" role="tab" id="ch-tab-3" aria-selected="false" aria-controls="ch-panel" tabindex="-1" data-ch="3" data-label-fil="Binubuksan ang menu ng Kodigo at tinitingnan ang mga update." data-label-en="Opening the Kodigo menu and checking for updates.">
+					<i class="ch-bar" aria-hidden="true"><b></b></i>
+					<span class="ch-title"><span class="fil">Menu ng Kodigo</span><span class="en">Kodigo menu</span></span>
+					<span class="ch-desc"><span class="fil">Mga update, theme at tool mula sa title bar.</span><span class="en">Updates, theme and tools from the title bar.</span></span>
+				</button>
+				<button class="chapter" type="button" role="tab" id="ch-tab-4" aria-selected="false" aria-controls="ch-panel" tabindex="-1" data-ch="4" data-label-fil="Ang listahan ng mga extension mula sa VS Code na nasa Open VSX." data-label-en="The list of your VS Code extensions that exist on Open VSX.">
+					<i class="ch-bar" aria-hidden="true"><b></b></i>
+					<span class="ch-title"><span class="fil">Mag-import mula sa VS Code</span><span class="en">Import from VS Code</span></span>
+					<span class="ch-desc"><span class="fil">Dalhin ang mga extension na gamit mo na.</span><span class="en">Bring over the extensions you already use.</span></span>
+				</button>
+				<button class="chapter" type="button" role="tab" id="ch-tab-5" aria-selected="false" aria-controls="ch-panel" tabindex="-1" data-ch="5" data-label-fil="Ang Getting Started guide ng Kodigo." data-label-en="Kodigo's Getting Started guide.">
+					<i class="ch-bar" aria-hidden="true"><b></b></i>
+					<span class="ch-title"><span class="fil">Gabay sa Pagsisimula</span><span class="en">Getting started</span></span>
+					<span class="ch-desc"><span class="fil">Gabay sa setup, tapos paglilibot sa mga tool.</span><span class="en">A guided setup, then a tour of the tools.</span></span>
 				</button>
 			</div>
 		</figure>

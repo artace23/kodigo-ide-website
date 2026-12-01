@@ -73,8 +73,8 @@
 	}
 
 	function snapshot() { return fetch('assets/releases.json').then(function (r) { return r.json(); }); }
-	fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=20', { headers: { Accept: 'application/vnd.github+json' } })
-		.then(function (r) { if (!r.ok) { throw new Error('api'); } return r.json(); })
+	var fromGitHub = window.KodigoReleases ? window.KodigoReleases.get() : fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=30', { headers: { Accept: 'application/vnd.github+json' } }).then(function (r) { if (!r.ok) { throw new Error('api'); } return r.json(); });
+	fromGitHub
 		.then(render)
 		.catch(function () { return snapshot().then(render); })
 		.catch(function () { list.textContent = 'Could not load the release notes. See GitHub for the full list.'; });
