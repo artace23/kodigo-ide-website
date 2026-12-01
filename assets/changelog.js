@@ -51,16 +51,21 @@
 		releases.forEach(function (r) {
 			if (r.draft) { return; }
 			var art = document.createElement('article'); art.className = 'release';
-			var head = document.createElement('header');
-			var h2 = document.createElement('h2'); h2.textContent = r.name || r.tag_name; head.appendChild(h2);
-			if (first && !r.prerelease) { var b = document.createElement('span'); b.className = 'badge'; b.textContent = 'Latest'; head.appendChild(b); first = false; }
-			if (r.prerelease) { var pb = document.createElement('span'); pb.className = 'badge'; pb.textContent = 'Pre-release'; head.appendChild(pb); }
-			if (r.published_at) { var t = document.createElement('time'); t.setAttribute('datetime', r.published_at); t.textContent = new Date(r.published_at).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'fil-PH', { year: 'numeric', month: 'long', day: 'numeric' }); head.appendChild(t); }
-			art.appendChild(head);
-			art.appendChild(markdown(r.body, r.name || r.tag_name));
-			if (typeof r.html_url === 'string' && r.html_url.indexOf('https://github.com/' + REPO + '/') === 0) {
-				var a = document.createElement('a'); a.href = r.html_url; a.rel = 'noopener'; a.textContent = 'GitHub'; art.appendChild(a);
+			var when = document.createElement('div'); when.className = 'when';
+			var ver = document.createElement('div'); ver.className = 'ver'; ver.textContent = String(r.tag_name || r.name).replace(/^v/, 'v'); when.appendChild(ver);
+			if (r.published_at) {
+				var t = document.createElement('time'); t.setAttribute('datetime', r.published_at);
+				t.textContent = new Date(r.published_at).toLocaleDateString(document.documentElement.lang === 'en' ? 'en-US' : 'fil-PH', { year: 'numeric', month: 'long', day: 'numeric' });
+				when.appendChild(t);
 			}
+			if (first && !r.prerelease) { var b = document.createElement('span'); b.className = 'badge latest'; b.textContent = 'Latest'; when.appendChild(b); art.classList.add('latest'); first = false; }
+			if (r.prerelease) { var pb = document.createElement('span'); pb.className = 'badge'; pb.textContent = 'Pre-release'; when.appendChild(pb); }
+			art.appendChild(when);
+			var body = markdown(r.body, r.name || r.tag_name);
+			if (typeof r.html_url === 'string' && r.html_url.indexOf('https://github.com/' + REPO + '/') === 0) {
+				var a = document.createElement('a'); a.className = 'more'; a.href = r.html_url; a.rel = 'noopener'; a.textContent = 'GitHub →'; body.appendChild(a);
+			}
+			art.appendChild(body);
 			list.appendChild(art);
 		});
 	}

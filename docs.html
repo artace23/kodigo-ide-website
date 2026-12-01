@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="fil" data-title-fil="Gabay: Kodigo IDE" data-title-en="Docs: Kodigo IDE" data-desc-fil="Paano i-install at gamitin ang Kodigo IDE: wika, mga tool, Claude Code at Codex, pag-import mula sa VS Code, mga update, privacy at troubleshooting." data-desc-en="How to install and use Kodigo IDE: language, the tools, Claude Code and Codex, importing from VS Code, updates, privacy and troubleshooting.">
+<html lang="fil" class="no-js" data-title-fil="Dokumentasyon: Kodigo IDE" data-title-en="Documentation: Kodigo IDE" data-desc-fil="Paano i-install at gamitin ang Kodigo IDE: wika, mga tool, Claude Code at Codex, pag-import mula sa VS Code, mga update, privacy at troubleshooting." data-desc-en="How to install and use Kodigo IDE: language, the tools, Claude Code and Codex, importing from VS Code, updates, privacy and troubleshooting.">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'self'; form-action 'none'">
-<title>Gabay: Kodigo IDE</title>
+<title>Dokumentasyon: Kodigo IDE</title>
 <meta name="description" content="Paano i-install at gamitin ang Kodigo IDE: wika, mga tool, Claude Code at Codex, pag-import mula sa VS Code, mga update, privacy at troubleshooting.">
-<meta name="theme-color" content="#111318">
+<meta name="theme-color" content="#0a0b0e">
 <link rel="canonical" href="https://kodigoapp.site/docs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kodigo IDE">
-<meta property="og:title" content="Gabay: Kodigo IDE">
-<meta property="og:description" content="Paano i-install at gamitin ang Kodigo IDE: wika, mga tool, Claude Code at Codex, pag-import mula sa VS Code, mga update, privacy at troubleshooting.">
+<meta property="og:title" content="Documentation: Kodigo IDE">
+<meta property="og:description" content="How to install and use Kodigo IDE: language, the tools, Claude Code and Codex, importing from VS Code, updates, privacy and troubleshooting.">
 <meta property="og:url" content="https://kodigoapp.site/docs.html">
 <meta property="og:image" content="https://kodigoapp.site/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -21,29 +21,32 @@
 </head>
 <body>
 <a class="skip" href="#main"><span class="fil">Lumaktaw sa nilalaman</span><span class="en">Skip to content</span></a>
-<header class="site-header">
-	<div class="wrap bar">
-		<a class="brand" href="./"><img src="assets/favicon.svg" alt="" width="34" height="34"><span>Kodigo IDE</span></a>
-		<nav class="main" aria-label="Main">
+<header class="nav">
+	<div class="container nav-in">
+		<a class="brand" href="./" aria-label="Kodigo IDE"><img src="assets/favicon.svg" alt="" width="26" height="26"><span>Kodigo</span></a>
+		<nav class="links" aria-label="Main">
 			<a href="./#features"><span class="fil">Mga Feature</span><span class="en">Features</span></a>
-			<a href="./#tools"><span class="fil">Mga Tool</span><span class="en">Tools</span></a>
-			<a href="docs.html" aria-current="page"><span class="fil">Gabay</span><span class="en">Docs</span></a>
-			<a href="changelog.html"><span class="fil">Mga Bagong Bersyon</span><span class="en">Changelog</span></a>
-			<a href="./#download"><span class="fil">I-download</span><span class="en">Download</span></a>
+			<a href="./#showcase">Product</a>
+			<a href="docs.html" aria-current="page"><span class="fil">Dokumentasyon</span><span class="en">Documentation</span></a>
+			<a href="changelog.html">Changelog</a>
+			<a href="https://github.com/artace23/kodigo-ide-releases" rel="noopener">GitHub</a>
+			<a class="btn primary" href="./#download"><span class="fil">I-download</span><span class="en">Download</span></a>
 		</nav>
-		<div class="tools">
+		<div class="nav-end">
 			<div class="lang" role="group" aria-label="Language / Wika">
-				<button type="button" data-lang="fil" aria-pressed="true">Filipino</button>
-				<button type="button" data-lang="en" aria-pressed="false">English</button>
+				<button type="button" data-lang="fil" aria-pressed="true">FIL</button>
+				<button type="button" data-lang="en" aria-pressed="false">EN</button>
 			</div>
+			<a class="btn primary sm" href="./#download"><span class="fil">I-download</span><span class="en">Download</span></a>
 		</div>
-		<button class="menu-btn" type="button" aria-expanded="false" aria-label="Menu">Menu</button>
+		<button class="menu-btn" type="button" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 	</div>
 </header>
 
-<main id="main" class="wrap doc-grid">
-<aside class="toc" aria-label="On this page">
-	<p><span class="fil">Sa pahinang ito</span><span class="en">On this page</span></p>
+<main id="main" class="container">
+<div class="docs">
+<aside class="side" aria-label="On this page">
+	<span class="label"><span class="fil">Sa pahinang ito</span><span class="en">On this page</span></span>
 	<a href="#install"><span class="fil">Pag-install</span><span class="en">Install</span></a>
 	<a href="#first-run"><span class="fil">Unang bukas</span><span class="en">First launch</span></a>
 	<a href="#language"><span class="fil">Wika</span><span class="en">Language</span></a>
@@ -55,35 +58,35 @@
 	<a href="#troubleshooting">Troubleshooting</a>
 	<a href="#uninstall"><span class="fil">Pag-uninstall</span><span class="en">Uninstall</span></a>
 </aside>
-
-<div class="doc">
-<h1><span class="fil">Gabay sa Kodigo IDE</span><span class="en">Kodigo IDE documentation</span></h1>
-<p><span class="fil">Lahat ng kailangan mo para makapagsimula at magamit ang Kodigo.</span><span class="en">Everything you need to get started and get the most out of Kodigo.</span></p>
+<article class="prose">
+	<span class="label accent"><span class="fil">Dokumentasyon</span><span class="en">Documentation</span></span>
+	<h1><span class="fil">Gabay sa Kodigo IDE</span><span class="en">Kodigo IDE documentation</span></h1>
+	<p class="intro"><span class="fil">Lahat ng kailangan mo para makapagsimula at magamit ang Kodigo.</span><span class="en">Everything you need to get started and get the most out of Kodigo.</span></p>
 
 <section id="install">
-	<h2><span class="fil">Pag-install</span><span class="en">Install</span></h2>
+	<h2><span class="fil">Pag-install</span><span class="en">Install</span><a class="anchor" href="#install" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<ol class="steps">
 		<li><div><span class="fil">Buksan ang <a href="https://github.com/artace23/kodigo-ide-releases/releases/latest" rel="noopener">pinakabagong release</a> at i-download ang <code>Kodigo-IDE-Setup-&lt;bersyon&gt;.exe</code>.</span><span class="en">Open the <a href="https://github.com/artace23/kodigo-ide-releases/releases/latest" rel="noopener">latest release</a> and download <code>Kodigo-IDE-Setup-&lt;version&gt;.exe</code>.</span></div></li>
 		<li><div><span class="fil">(Inirerekomenda) Ikumpara ang SHA-256 ng file sa nakalista sa release notes.</span><span class="en">(Recommended) Compare the file's SHA-256 with the one in the release notes.</span></div></li>
 		<li><div><span class="fil">Patakbuhin ito. Naka-install ito para sa user mo lang at hindi kailangan ng administrator. Ang default na lokasyon ay sa ilalim ng <code>%LOCALAPPDATA%\Programs</code>.</span><span class="en">Run it. It installs for your user only and needs no administrator. The default location is under <code>%LOCALAPPDATA%\Programs</code>.</span></div></li>
 	</ol>
-	<p class="note"><span class="fil"><b>Babala ng Windows SmartScreen?</b> Hindi pa naka-code-sign ang installer, kaya maaaring lumabas ito. Kapag tugma ang SHA-256, maaari mong piliin ang <i>More info</i> at <i>Run anyway</i>.</span><span class="en"><b>Windows SmartScreen warning?</b> The installer is not code-signed yet, so it may appear. If the SHA-256 matches, you can choose <i>More info</i> and <i>Run anyway</i>.</span></p>
+	<p class="callout"><span class="fil"><b>Babala ng Windows SmartScreen?</b> Hindi pa naka-code-sign ang installer, kaya maaaring lumabas ito. Kapag tugma ang SHA-256, maaari mong piliin ang <i>More info</i> at <i>Run anyway</i>.</span><span class="en"><b>Windows SmartScreen warning?</b> The installer is not code-signed yet, so it may appear. If the SHA-256 matches, you can choose <i>More info</i> and <i>Run anyway</i>.</span></p>
 	<p><span class="fil">Kailangan: Windows 10 o 11, 64-bit.</span><span class="en">Requirements: Windows 10 or 11, 64-bit.</span></p>
 </section>
 
 <section id="first-run">
-	<h2><span class="fil">Unang bukas</span><span class="en">First launch</span></h2>
+	<h2><span class="fil">Unang bukas</span><span class="en">First launch</span><a class="anchor" href="#first-run" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<p><span class="fil">Bubukas ang <b>Magsimula sa Kodigo</b> na gabay. Nagse-setup muna ito: wika, color theme, Claude Code at Codex (opsyonal), pag-import mula sa VS Code (opsyonal), at mga update. Pagkatapos ay nililibot nito ang mga tool ng Kodigo. Mabubuksan itong muli anumang oras sa <b>Kodigo: Gabay sa Pagsisimula</b> sa Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).</span><span class="en">The <b>Get Started with Kodigo</b> guide opens. It sets things up first: language, color theme, Claude Code and Codex (optional), importing from VS Code (optional) and updates. Then it tours the Kodigo tools. Reopen it any time with <b>Kodigo: Getting Started Guide</b> in the Command Palette (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>).</span></p>
 	<p><span class="fil">Sa title bar, sa tabi ng mga window control, may <b>rocket menu ng Kodigo</b> para sa mga update, color theme, pag-import, at AI extension.</span><span class="en">In the title bar, next to the window controls, the <b>Kodigo rocket menu</b> holds updates, color theme, import and the AI extensions.</span></p>
 </section>
 
 <section id="language">
-	<h2><span class="fil">Wika</span><span class="en">Language</span></h2>
+	<h2><span class="fil">Wika</span><span class="en">Language</span><a class="anchor" href="#language" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<p><span class="fil">Filipino ang default, at nakapaloob na ang language pack kaya gumagana ito kahit offline. Para magpalit: Command Palette, <b>Configure Display Language</b>, pumili, at i-restart kapag tinanong. May ilang teksto pa ring English dahil bahagya pa lang ang salin.</span><span class="en">Filipino is the default and the language pack is built in, so it works offline. To switch: Command Palette, <b>Configure Display Language</b>, pick one, and restart when asked. Some text still shows in English because the translation is partial.</span></p>
 </section>
 
 <section id="tools">
-	<h2><span class="fil">Mga tool ng Kodigo</span><span class="en">The Kodigo tools</span></h2>
+	<h2><span class="fil">Mga tool ng Kodigo</span><span class="en">The Kodigo tools</span><a class="anchor" href="#tools" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<p><span class="fil">Lahat ay lokal at hindi nag-a-upload ng code mo. Buksan muna ang folder ng proyekto.</span><span class="en">All are local and never upload your code. Open a project folder first.</span></p>
 	<h3>X-Ray</h3>
 	<p><span class="fil">Graph ng mga file at kung paano sila nag-i-import sa isa't isa. I-click ang node para pumili, i-double-click para buksan ang file, gamitin ang gulong para mag-zoom at i-drag para mag-pan. Ang <i>Insights</i> sa gilid ay nagpapakita ng bilang ng file, linya, import, at ang pinakamaraming umaasa.</span><span class="en">A graph of files and how they import each other. Click a node to select it, double-click to open the file, use the wheel to zoom and drag to pan. The <i>Insights</i> panel shows file, line and import counts and the most depended-on files.</span></p>
@@ -98,7 +101,7 @@
 </section>
 
 <section id="ai">
-	<h2>Claude Code <span class="fil">at</span><span class="en">and</span> Codex</h2>
+	<h2>Claude Code <span class="fil">at</span><span class="en">and</span> Codex<a class="anchor" href="#ai" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<p><span class="fil">Walang built-in na AI ang Kodigo. Maaari kang mag-install ng opisyal na <b>Claude Code</b> (Anthropic) at <b>Codex</b> (OpenAI) mula sa gabay sa unang bukas, o anumang oras sa rocket menu o sa Command Palette (<b>Kodigo: I-install ang Claude Code at Codex</b>).</span><span class="en">Kodigo has no built-in AI. You can install the official <b>Claude Code</b> (Anthropic) and <b>Codex</b> (OpenAI) from the first-launch guide, or any time from the rocket menu or the Command Palette (<b>Kodigo: Install Claude Code and Codex</b>).</span></p>
 	<ul>
 		<li><span class="fil"><b>Hindi kasama sa installer</b>, dahil hindi pinapayagan ng mga lisensya nila ang redistribution. Dina-download ang mga ito mula sa Open VSX pagkatapos mong pumayag, at sinusuri na verified ang publisher.</span><span class="en"><b>They are not inside the installer</b>, because their licenses do not allow redistribution. They are downloaded from Open VSX after you agree, and the publisher must be verified there.</span></li>
@@ -109,18 +112,18 @@
 </section>
 
 <section id="import">
-	<h2><span class="fil">Mag-import mula sa VS Code</span><span class="en">Import from VS Code</span></h2>
+	<h2><span class="fil">Mag-import mula sa VS Code</span><span class="en">Import from VS Code</span><a class="anchor" href="#import" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<ol class="steps">
 		<li><div><span class="fil">Pindutin ang <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>, i-type ang <b>Import from VS Code</b> (o gamitin ang rocket menu).</span><span class="en">Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> and type <b>Import from VS Code</b> (or use the rocket menu).</span></div></li>
 		<li><div><span class="fil">Lalabas ang listahan ng mga extension mo na nasa Open VSX. May tsek na ang may verified na publisher; alisin ang tsek sa ayaw mo, at pindutin ang <b>OK</b>.</span><span class="en">A list of your extensions that exist on Open VSX appears. Verified publishers are pre-ticked; untick any you don't want, then press <b>OK</b>.</span></div></li>
 		<li><div><span class="fil">Ang wala sa Open VSX ay hindi isasama; nakalista ang mga ito sa output panel na <b>Kodigo Import</b>.</span><span class="en">Extensions not on Open VSX are left out; they are listed in the <b>Kodigo Import</b> output panel.</span></div></li>
 		<li><div><span class="fil">Opsyonal, maaari ring kopyahin ang <code>settings.json</code>, <code>keybindings.json</code> at snippets mo. May backup (<code>.bak-&lt;petsa&gt;</code>) ang anumang papalitan.</span><span class="en">Optionally, copy your <code>settings.json</code>, <code>keybindings.json</code> and snippets. Anything replaced is backed up (<code>.bak-&lt;date&gt;</code>).</span></div></li>
 	</ol>
-	<p class="note"><span class="fil">Binabasa ang listahan ng extension mula sa <code>%USERPROFILE%\.vscode\extensions</code> (pati VS Code Insiders at VSCodium). <b>Walang kinokopyang extension file</b>; bawat isa ay dina-download mula sa Open VSX. Ang mga extension na para lang sa Microsoft Marketplace ay hindi makukuha.</span><span class="en">The extension list is read from <code>%USERPROFILE%\.vscode\extensions</code> (and VS Code Insiders and VSCodium). <b>No extension files are copied</b>; each one is downloaded from Open VSX. Extensions that exist only on the Microsoft Marketplace cannot be imported.</span></p>
+	<p class="callout"><span class="fil">Binabasa ang listahan ng extension mula sa <code>%USERPROFILE%\.vscode\extensions</code> (pati VS Code Insiders at VSCodium). <b>Walang kinokopyang extension file</b>; bawat isa ay dina-download mula sa Open VSX. Ang mga extension na para lang sa Microsoft Marketplace ay hindi makukuha.</span><span class="en">The extension list is read from <code>%USERPROFILE%\.vscode\extensions</code> (and VS Code Insiders and VSCodium). <b>No extension files are copied</b>; each one is downloaded from Open VSX. Extensions that exist only on the Microsoft Marketplace cannot be imported.</span></p>
 </section>
 
 <section id="updates">
-	<h2><span class="fil">Mga update</span><span class="en">Updates</span></h2>
+	<h2><span class="fil">Mga update</span><span class="en">Updates</span><a class="anchor" href="#updates" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<p><span class="fil">Tinitingnan ng Kodigo isang beses kada araw, ilang segundo pagkabukas, kung may mas bagong release sa GitHub. Para tingnan nang mano-mano: rocket menu, <b>Tingnan ang mga Update</b>.</span><span class="en">Once a day, a few seconds after launch, Kodigo checks GitHub for a newer release. To check by hand: rocket menu, <b>Check for Updates</b>.</span></p>
 	<ul>
 		<li><span class="fil">Kapag may bago, may <b>I-update Ngayon</b>: dina-download ang installer sa loob ng IDE, vini-verify ang SHA-256, ise-save ang mga bukas na file, magsasara ang Kodigo, mag-i-install, at magbubukas muli.</span><span class="en">When there is one, <b>Update Now</b> downloads the installer inside the IDE, verifies its SHA-256, saves your open files, closes Kodigo, installs and reopens it.</span></li>
@@ -131,7 +134,7 @@
 </section>
 
 <section id="privacy">
-	<h2>Privacy</h2>
+	<h2>Privacy<a class="anchor" href="#privacy" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<ul>
 		<li><span class="fil"><b>Walang telemetry</b> at walang crash upload.</span><span class="en"><b>No telemetry</b> and no crash upload.</span></li>
 		<li><span class="fil">Nasa computer mo ang code mo. Ang mga tool ng Kodigo (X-Ray, Impact, Flow, Memory, Replay) ay lokal.</span><span class="en">Your code stays on your computer. The Kodigo tools (X-Ray, Impact, Flow, Memory, Replay) are local.</span></li>
@@ -143,7 +146,7 @@
 </section>
 
 <section id="troubleshooting">
-	<h2>Troubleshooting</h2>
+	<h2>Troubleshooting<a class="anchor" href="#troubleshooting" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<details><summary><span class="fil">Napakabagal ng pag-install ng extension</span><span class="en">An extension install is very slow</span></summary>
 		<p><span class="fil">Malalaki ang ilan (ang Codex ay mga 380 MB) at maaaring mabagal ang koneksyon sa Open VSX. Hintayin itong matapos; ang pagpindot nang paulit-ulit ay nagsisimula ng bagong download. Kung talagang natigil, isara ang Kodigo at subukan ulit.</span><span class="en">Some are large (Codex is about 380 MB) and the connection to Open VSX can be slow. Let it finish; clicking repeatedly starts another download. If it is truly stuck, close Kodigo and try again.</span></p></details>
 	<details><summary><span class="fil">Lumabas ang "Restricted Mode"</span><span class="en">"Restricted Mode" appears</span></summary>
@@ -157,15 +160,16 @@
 </section>
 
 <section id="uninstall">
-	<h2><span class="fil">Pag-uninstall</span><span class="en">Uninstall</span></h2>
+	<h2><span class="fil">Pag-uninstall</span><span class="en">Uninstall</span><a class="anchor" href="#uninstall" aria-label="Link"><span aria-hidden="true">#</span></a></h2>
 	<p><span class="fil">Gamitin ang <b>Settings &gt; Apps &gt; Installed apps &gt; Kodigo IDE &gt; Uninstall</b>, o ang uninstaller sa Start Menu. Mananatili ang mga setting at extension mo sa <code>%APPDATA%\Kodigo IDE</code> at <code>%USERPROFILE%\.kodigo-ide</code>; burahin ang mga folder na iyon kung gusto mo ring alisin ang mga ito.</span><span class="en">Use <b>Settings &gt; Apps &gt; Installed apps &gt; Kodigo IDE &gt; Uninstall</b>, or the uninstaller in the Start Menu. Your settings and extensions stay in <code>%APPDATA%\Kodigo IDE</code> and <code>%USERPROFILE%\.kodigo-ide</code>; delete those folders to remove them too.</span></p>
 </section>
+</article>
 </div>
 </main>
 
-<footer class="site-footer">
-	<div class="wrap">
-		<p class="legal"><span class="fil">Ang Kodigo IDE ay nakabase sa Code - OSS. Code - OSS: Copyright (c) Microsoft Corporation, MIT License. Hindi kaugnay o inendorso ng Microsoft ang Kodigo IDE. Ang Claude Code, Codex, Visual Studio Code at iba pang pangalan ay pag-aari ng kani-kanilang may-ari.</span><span class="en">Kodigo IDE is based on Code - OSS. Code - OSS: Copyright (c) Microsoft Corporation, MIT License. Kodigo IDE is not affiliated with or endorsed by Microsoft. Claude Code, Codex, Visual Studio Code and other names belong to their respective owners.</span></p>
+<footer class="footer slim">
+	<div class="container">
+		<p class="legal"><span class="fil">&copy; 2026 Kodigo. Ang Kodigo IDE ay nakabase sa Code - OSS. Code - OSS: Copyright (c) Microsoft Corporation, MIT License. Hindi kaugnay o inendorso ng Microsoft ang Kodigo IDE. Ang Claude Code, Codex, Visual Studio Code at iba pang pangalan ay pag-aari ng kani-kanilang may-ari.</span><span class="en">&copy; 2026 Kodigo. Kodigo IDE is based on Code - OSS. Code - OSS: Copyright (c) Microsoft Corporation, MIT License. Kodigo IDE is not affiliated with or endorsed by Microsoft. Claude Code, Codex, Visual Studio Code and other names belong to their respective owners.</span></p>
 	</div>
 </footer>
 </body>
